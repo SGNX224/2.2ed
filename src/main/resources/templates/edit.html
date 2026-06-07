@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>编辑学生</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="nav">
+        <a th:href="@{/}">首页</a>
+        <a th:href="@{/list}">学生列表</a>
+        <a th:href="@{/add}">新增学生</a>
+    </div>
+
+    <div class="form-container">
+        <h2>编辑学生</h2>
+        <form th:action="@{/update}" th:object="${student}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <label>学号 <span class="required">*</span></label>
+            <input type="text" th:field="*{studentNo}" required>
+            <span th:if="${#fields.hasErrors('studentNo')}" th:errors="*{studentNo}" class="error"></span>
+
+            <label>姓名 <span class="required">*</span></label>
+            <input type="text" th:field="*{name}" required>
+            <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error"></span>
+
+            <label>年龄</label>
+            <input type="number" th:field="*{age}" min="0" max="150">
+
+            <label>性别</label>
+            <input type="text" th:field="*{gender}">
+
+            <label>专业</label>
+            <input type="text" th:field="*{major}">
+
+            <label>电话</label>
+            <input type="text" th:field="*{phone}">
+
+            <label>邮箱</label>
+            <input type="email" th:field="*{email}">
+            <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error"></span>
+
+            <button type="submit">更新</button>
+            <a th:href="@{/list}" class="back-link">返回列表</a>
+        </form>
+    </div>
+</body>
+</html>

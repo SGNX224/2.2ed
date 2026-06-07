@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>学生管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="nav">
+        <a th:href="@{/}">首页</a>
+        <a th:href="@{/list}">学生列表</a>
+        <a th:href="@{/add}">新增学生</a>
+    </div>
+
+    <div class="home-container">
+        <h1>学生管理系统</h1>
+        <p>欢迎使用学生管理系统，您可以查看、新增、编辑和删除学生信息</p>
+        <a th:href="@{/list}" class="btn-home">进入学生列表</a>
+    </div>
+</body>
+</html>

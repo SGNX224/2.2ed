@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>错误页面</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="nav">
+    <a th:href="@{/}">首页</a>
+    <a th:href="@{/list}">学生列表</a>
+    <a th:href="@{/add}">新增学生</a>
+</div>
+
+<div class="home-container">
+    <h1>系统错误</h1>
+    <p th:text="${error}" style="color: red;">发生错误</p>
+    <a th:href="@{/list}" class="btn-home">返回列表</a>
+</div>
+</body>
+</html>
